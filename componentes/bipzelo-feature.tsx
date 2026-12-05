@@ -12,7 +12,7 @@ import { ZoomImage } from './zoom-image';
  */
 const telasGestao = [
   {
-    src: '/images/bipzelo-gestao-painel-v2.webp',
+    src: '/images/bipzelo-gestao-painel-v3.webp',
     width: 1651,
     height: 920,
     rotulo: '01 / PAINEL DO DIA',
@@ -20,7 +20,7 @@ const telasGestao = [
     alt: 'Painel do site de gestão com pacotes conferidos, paradas completas e o progresso de cada rota',
   },
   {
-    src: '/images/bipzelo-gestao-historico-v2.webp',
+    src: '/images/bipzelo-gestao-historico-v3.webp',
     width: 1632,
     height: 919,
     rotulo: '02 / HISTÓRICO DO MOTORISTA',
@@ -28,7 +28,7 @@ const telasGestao = [
     alt: 'Histórico de um motorista no site de gestão, com gráfico de paradas por dia e a lista de rotas do período',
   },
   {
-    src: '/images/bipzelo-gestao-fora-de-rota-v2.webp',
+    src: '/images/bipzelo-gestao-fora-de-rota-v3.webp',
     width: 1627,
     height: 692,
     rotulo: '03 / PACOTES FORA DE ROTA',
@@ -149,7 +149,7 @@ export function BipzeloFeature() {
 
       <div className="gpx-gallery-intro">
         <span>SITE DE GESTÃO</span>
-        <strong>Capturas reais · sem nomes, pacotes e rotas fictícios · passe o mouse para ampliar</strong>
+        <strong>Capturas reais · nomes ocultos, pacotes e rotas fictícios · passe o mouse para ampliar</strong>
       </div>
       <div className="gpx-real-gallery bpz-gallery">
         {telasGestao.map(({ src, width, height, rotulo, legenda, alt }) => (
