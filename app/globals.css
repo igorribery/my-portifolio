@@ -94,6 +94,7 @@ html{scroll-padding-top:25px}
 .bpz-scan-line{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(11,22,38,.45);animation:bpzscan 2.4s ease-in-out infinite}
 @keyframes bpzscan{0%,100%{top:4px}50%{top:calc(100% - 6px)}}
 .bpz-feature:hover .bpz-phone{transform:rotate(1deg) translateY(-5px)}
+.bpz-gallery .gpx-real-thumb:first-child{grid-column:1/-1}
 .bpz-parts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 30px 28px}
 .bpz-part{border:1px solid #2c3d50;border-radius:12px;background:rgba(17,29,43,.55);padding:16px 16px 14px}
 .bpz-part h4{margin:0 0 8px;font-size:13px;color:#e3ecfa;letter-spacing:-.01em}

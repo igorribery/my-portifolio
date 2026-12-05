@@ -3,9 +3,38 @@ import Image from 'next/image';
 /**
  * Public-facing presentation of Bipzelo, a private product in production.
  * The phone alternates two slides: a real screenshot of the driver app's scan
- * screen (base name and Android system bars removed) and an illustration of a
+ * screen (base name and Android system bars removed, camera preview replaced
+ * by a simulated package label) and an illustration of a
  * route check whose stops and counts are fictional.
+ * The management-site screenshots are real screens with driver names, package
+ * IDs and route numbers replaced by fictional ones.
  */
+const telasGestao = [
+  {
+    src: '/images/bipzelo-gestao-painel.webp',
+    width: 1651,
+    height: 920,
+    rotulo: '01 / PAINEL DO DIA',
+    legenda: 'Progresso por motorista e rota, com ritmo do leitor e atualização automática',
+    alt: 'Painel do site de gestão com pacotes conferidos, paradas completas e o progresso de cada rota',
+  },
+  {
+    src: '/images/bipzelo-gestao-historico.webp',
+    width: 1632,
+    height: 919,
+    rotulo: '02 / HISTÓRICO DO MOTORISTA',
+    legenda: 'Paradas por dia e rotas do período de um motorista',
+    alt: 'Histórico de um motorista no site de gestão, com gráfico de paradas por dia e a lista de rotas do período',
+  },
+  {
+    src: '/images/bipzelo-gestao-fora-de-rota.webp',
+    width: 1627,
+    height: 692,
+    rotulo: '03 / PACOTES FORA DE ROTA',
+    legenda: 'Quem bipou fora da própria rota e quando o pacote foi liberado na rota correta',
+    alt: 'Tela Pacotes fora de rota do site de gestão, com o histórico de pacotes bipados em outra rota',
+  },
+];
 const paradasIlustrativas = [
   { parada: 'Parada 01', lidos: 8, total: 8 },
   { parada: 'Parada 02', lidos: 5, total: 5 },
@@ -80,8 +109,8 @@ export function BipzeloFeature() {
               <div className="bpz-slide">
                 <Image
                   className="bpz-shot"
-                  src="/images/bipzelo-app.webp"
-                  alt="Captura real do app Bipzelo na tela Bipar pacote, com a câmera pronta para escanear a etiqueta"
+                  src="/images/bipzelo-app-camera.webp"
+                  alt="Tela Bipar pacote do app Bipzelo, com a câmera apontada para uma etiqueta de pacote simulada com QR code e código de barras"
                   width={746}
                   height={1441}
                   sizes="250px"
@@ -111,10 +140,36 @@ export function BipzeloFeature() {
             </div>
           </div>
           <div className="bpz-labels" aria-hidden="true">
-            <span className="gpx-float">✦ &nbsp; CAPTURA REAL DO APP</span>
+            <span className="gpx-float">✦ &nbsp; TELA REAL · ETIQUETA SIMULADA</span>
             <span className="gpx-float">✦ &nbsp; ILUSTRAÇÃO · DADOS FICTÍCIOS</span>
           </div>
         </div>
+      </div>
+
+      <div className="gpx-gallery-intro">
+        <span>SITE DE GESTÃO</span>
+        <strong>Capturas reais · nomes, pacotes e rotas trocados por dados fictícios</strong>
+      </div>
+      <div className="gpx-real-gallery bpz-gallery">
+        {telasGestao.map(({ src, width, height, rotulo, legenda, alt }) => (
+          <figure key={src} className="gpx-real-thumb">
+            <div className="gpx-real-browser">
+              <div className="gpx-real-top" aria-hidden="true">
+                <span className="gpx-window-dots"><i /><i /><i /></span>
+                <span>{rotulo}</span>
+              </div>
+              <Image
+                src={src}
+                alt={alt}
+                width={width}
+                height={height}
+                sizes="(max-width: 760px) 90vw, (max-width: 1050px) 90vw, 1120px"
+                quality={85}
+              />
+            </div>
+            <figcaption>{legenda}</figcaption>
+          </figure>
+        ))}
       </div>
 
       <div className="gpx-gallery-intro">
