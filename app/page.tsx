@@ -1,5 +1,6 @@
 import { PortfolioMotion } from '@/componentes/portfolio-motion';
 import { GarimpexFeature } from '@/componentes/garimpex-feature';
+import { BipzeloFeature } from '@/componentes/bipzelo-feature';
 import { contato } from '@/dados/portfolio';
 
 /** Portfolio Dark Premium — implementation of the approved visual prototype. */
@@ -134,6 +135,7 @@ export default function Home() {
 </div>
 <p className="aside">Da interface às APIs. Projetos que mostram minha experiência desenvolvendo aplicações web de ponta a ponta.</p>
 </div>
+<BipzeloFeature />
 <GarimpexFeature />
 <div className="project-grid">
 <article className="project-card reveal">
