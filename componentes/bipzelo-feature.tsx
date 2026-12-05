@@ -1,7 +1,10 @@
+import Image from 'next/image';
+
 /**
  * Public-facing presentation of Bipzelo, a private product in production.
- * The phone on the right is an illustration built in CSS: the route, stops and
- * counts are fictional, so no real driver, base or package data appears here.
+ * The phone alternates two slides: a real screenshot of the driver app's scan
+ * screen (base name and Android system bars removed) and an illustration of a
+ * route check whose stops and counts are fictional.
  */
 const paradasIlustrativas = [
   { parada: 'Parada 01', lidos: 8, total: 8 },
@@ -72,27 +75,45 @@ export function BipzeloFeature() {
 
         <div className="gpx-visual bpz-visual">
           <div className="gpx-aurora" aria-hidden="true" />
-          <div className="bpz-phone" role="img" aria-label="Ilustração do app: conferência de uma rota fictícia, parada por parada">
-            <div className="bpz-phone-notch" aria-hidden="true" />
-            <div className="bpz-screen" aria-hidden="true">
-              <div className="bpz-screen-top">
-                <strong>Rota TESTE</strong>
-                <small>16 / 23 pacotes</small>
+          <div className="bpz-phone">
+            <div className="bpz-slides">
+              <div className="bpz-slide">
+                <Image
+                  className="bpz-shot"
+                  src="/images/bipzelo-app.webp"
+                  alt="Captura real do app Bipzelo na tela Bipar pacote, com a câmera pronta para escanear a etiqueta"
+                  width={746}
+                  height={1441}
+                  sizes="250px"
+                  quality={82}
+                />
               </div>
-              <div className="bpz-progress"><i style={{ width: '70%' }} /></div>
-              {paradasIlustrativas.map(({ parada, lidos, total }) => (
-                <div key={parada} className={`bpz-stop${lidos === total ? ' done' : ''}`}>
-                  <span>{parada}</span>
-                  <b>{lidos}/{total}</b>
+              <div className="bpz-slide" role="img" aria-label="Ilustração da conferência de uma rota fictícia, parada por parada">
+                <div className="bpz-phone-notch" aria-hidden="true" />
+                <div className="bpz-screen" aria-hidden="true">
+                  <div className="bpz-screen-top">
+                    <strong>Rota TESTE</strong>
+                    <small>16 / 23 pacotes</small>
+                  </div>
+                  <div className="bpz-progress"><i style={{ width: '70%' }} /></div>
+                  {paradasIlustrativas.map(({ parada, lidos, total }) => (
+                    <div key={parada} className={`bpz-stop${lidos === total ? ' done' : ''}`}>
+                      <span>{parada}</span>
+                      <b>{lidos}/{total}</b>
+                    </div>
+                  ))}
+                  <div className="bpz-scan">
+                    <span className="bpz-scan-line" />
+                    BIPAR ETIQUETA
+                  </div>
                 </div>
-              ))}
-              <div className="bpz-scan">
-                <span className="bpz-scan-line" />
-                BIPAR ETIQUETA
               </div>
             </div>
           </div>
-          <div className="gpx-float bpz-float" aria-hidden="true">✦ &nbsp; ILUSTRAÇÃO · DADOS FICTÍCIOS</div>
+          <div className="bpz-labels" aria-hidden="true">
+            <span className="gpx-float">✦ &nbsp; CAPTURA REAL DO APP</span>
+            <span className="gpx-float">✦ &nbsp; ILUSTRAÇÃO · DADOS FICTÍCIOS</span>
+          </div>
         </div>
       </div>
 
